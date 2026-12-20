@@ -1,12 +1,12 @@
 import { Copy, Check } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
     Card,
     CardHeader,
     CardTitle,
     CardDescription,
     CardFooter,
-} from "@src/components/ui/Card";
+} from "@src/components/ui/card";
 import { Prompt } from "@src/types";
 
 type PromptCardProps = {
@@ -15,11 +15,26 @@ type PromptCardProps = {
 
 export default function PromptCard({ prompt }: PromptCardProps) {
     const [copiedId, setCopiedId] = useState<string | null>(null);
+    const copiedTimeoutRef = useRef<number | undefined>(undefined);
+
+    useEffect(() => {
+        return () => {
+            if (copiedTimeoutRef.current !== undefined) {
+                window.clearTimeout(copiedTimeoutRef.current);
+            }
+        };
+    }, []);
 
     const handleCopy = async () => {
         try {
             await navigator.clipboard.writeText(prompt.prompt);
             setCopiedId(prompt.id);
+            if (copiedTimeoutRef.current !== undefined) {
+                window.clearTimeout(copiedTimeoutRef.current);
+            }
+            copiedTimeoutRef.current = window.setTimeout(() => {
+                setCopiedId(null);
+            }, 2000);
         } catch (err) {
             console.error("Failed to copy text:", err);
         }

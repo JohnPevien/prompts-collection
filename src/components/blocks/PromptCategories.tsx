@@ -2,13 +2,11 @@ import { gsap } from "gsap";
 import { Draggable } from "gsap/Draggable";
 import { useGSAP } from "@gsap/react";
 import { cn } from "@src/lib/utils";
-import { PROMPT_CATEGORIES } from "@src/constants";
+import { PROMPT_CATEGORIES, categoryToSlug } from "@src/constants";
 import { Link } from "react-router-dom";
 import { useRef } from "react";
 
-gsap.registerPlugin(
-    Draggable as unknown as { prototype: typeof gsap.Draggable },
-);
+gsap.registerPlugin(Draggable);
 
 type Props = {
     className?: string;
@@ -22,7 +20,7 @@ export default function PromptCategories({ className }: Props) {
 
         const container = scrollContainerRef.current;
         const bounds = container.getBoundingClientRect();
-        const maxScroll = container.scrollWidth - bounds.width;
+        const maxScroll = Math.max(0, container.scrollWidth - bounds.width);
 
         const draggable = Draggable.create(container, {
             type: "x" as const,
@@ -57,7 +55,7 @@ export default function PromptCategories({ className }: Props) {
                         to={
                             category === "All"
                                 ? "/"
-                                : `/${category.toLowerCase()}`
+                                : `/${categoryToSlug(category)}`
                         }
                         className="bg-gray-200 rounded-lg px-2 text-xs h-8 inline-flex items-center flex-none whitespace-nowrap hover:bg-gray-300 min-w-max mr-2"
                     >
