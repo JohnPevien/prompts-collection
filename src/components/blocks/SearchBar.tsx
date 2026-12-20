@@ -1,4 +1,4 @@
-import { Input } from "@src/components/ui/Input";
+import { Input } from "@src/components/ui/input";
 import { useSearch } from "@src/contexts/SearchContext";
 
 interface Props {

@@ -2,27 +2,5 @@
     "files": [],
     "references": [
         { "path": "./tsconfig.app.json" }
-    ],
-    "compilerOptions": {
-        "incremental": true,
-        "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
-        "target": "ES2022",
-        "lib": ["ESNext"],
-        "module": "ESNext",
-        "moduleResolution": "bundler",
-        "allowImportingTsExtensions": true,
-        "isolatedModules": true,
-        "moduleDetection": "force",
-        "noEmit": true,
-        "strict": true,
-        "noUnusedLocals": true,
-        "noUnusedParameters": true,
-        "noFallthroughCasesInSwitch": true,
-        "noUncheckedSideEffectImports": true,
-    "baseUrl": ".",
-    "paths": {
-      "@/*": ["./src/*"]
-    }
-  },
-    "include": ["vite.config.ts"]
+    ]
 }
