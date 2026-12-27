@@ -15,7 +15,8 @@ function App() {
   const filteredPrompts = promptEntries.filter(
     ([title, prompt]) =>
       title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      prompt.prompt.toLowerCase().includes(searchQuery.toLowerCase())
+      prompt.prompt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      prompt.signs.some((sign) => sign.toLowerCase().includes(searchQuery.toLowerCase()))
   );
 
   const handleCopy = async (title: string, promptText: string) => {

@@ -1,5 +1,6 @@
 {
   "Smell Code": {
+    "signs": ["something is off in this file but I can't say what", "look this over for bugs"],
     "prompt": "Find code smells, potential bugs, and unhandled errors in my selected code. Create a list with the top five errors you can find, and include a short informative description and suggestion for each. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -8,6 +9,7 @@
     "tags": ["code-smells", "debugging", "error-handling"]
   },
   "Improve variable names": {
+    "signs": ["I can't tell what these variables are for", "the names mean nothing to anyone new"],
     "prompt": "Suppose that you are writing code for a production level application which is shared by many developers in your team. Take the current code, and update the variable names so that it should improve the readability of the code and help the other developers maintain it without much difficulty. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
 
@@ -17,6 +19,7 @@
     "tags": ["readability", "variable-names", "maintenance"]
   },
   "Refactor Large Components": {
+    "signs": ["this component is huge", "one file does everything on the page"],
     "prompt": "Identify any large React or Next.js components in the selected code. Break them into smaller, more focused components to improve readability, reusability, and testability. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
 
@@ -26,6 +29,7 @@
     "tags": ["react", "refactoring", "components"]
   },
   "Optimize Rendering": {
+    "signs": ["the page feels slow when I type", "things flash or update when they shouldn't"],
     "prompt": "Examine the code for unnecessary re-renders and recommend memoization strategies using React.memo or useMemo. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
 
@@ -35,6 +39,7 @@
     "tags": ["performance", "react", "memoization"]
   },
   "Clean Up CSS": {
+    "signs": ["the same classes are repeated everywhere", "the class names in my markup are a mess"],
     "prompt": "Check for redundant or repetitive CSS classes and refactor them. Provide a list of changes made and why then ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
 
@@ -44,6 +49,7 @@
     "tags": ["css", "refactoring", "markup"]
   },
   "Streamline State Management": {
+    "signs": ["I can't follow where the state changes", "updating one thing means touching five states"],
     "prompt": "Review the selected code for overly complex state management and suggest refactors using React hooks, context, or more efficient libraries. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
 
@@ -53,6 +59,7 @@
     "tags": ["react", "state-management", "hooks"]
   },
   "Consolidate Repeated Logic": {
+    "signs": ["I keep copying the same code around", "I fixed it in one place and it's still broken in another"],
     "prompt": "Look for repeated logic patterns in the selected code and refactor them into shared helper functions or custom hooks. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -61,6 +68,7 @@
     "tags": ["refactoring", "logic", "hooks"]
   },
   "Minimize Use of Inline Styles": {
+    "signs": ["there are style attributes all over the JSX", "some styles are inline and some are in stylesheets"],
     "prompt": "Identify any inline styles used within your React components and refactor them to use either SCSS or TailwindCSS utility classes for improved consistency. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
 
@@ -70,6 +78,7 @@
     "tags": ["css", "react", "styling"]
   },
   "Reduce Prop Drilling": {
+    "signs": ["I pass the same prop through components that don't use it", "adding one prop means editing every parent"],
     "prompt": "Identify where props are being passed down multiple levels. Refactor the code to reduce prop drilling, for instance by using React Context or custom hooks. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
 
@@ -79,6 +88,7 @@
     "tags": ["react", "context", "props"]
   },
   "Enhance Type Definitions": {
+    "signs": ["there are too many anys", "the editor can't tell me what this object contains"],
     "prompt": "Review the code for missing or incomplete type definitions (such as TypeScript types or JSDoc annotations) and add or refine them for improved readability and safety. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
 
@@ -88,6 +98,7 @@
     "tags": ["typescript", "types", "annotations"]
   },
   "Simplify Nested Conditionals": {
+    "signs": ["there are ifs inside ifs inside ifs", "I get lost in the branches"],
     "prompt": "Look for deeply nested if-else statements or switch blocks in the selected code. Rewrite them using early returns, logical operators, or helper functions for clarity. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
 
@@ -97,6 +108,7 @@
     "tags": ["logic", "refactoring", "conditionals"]
   },
   "Use Ternary Operators": {
+    "signs": ["it takes five lines to pick between two values", "this small if/else is too long"],
     "prompt": "Identify simple conditional checks that use verbose if-else blocks and refactor them into succinct ternary operators for readability. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
 
@@ -106,6 +118,7 @@
     "tags": ["logic", "ternary-operators", "refactoring"]
   },
   "Convert Class Components to Functional": {
+    "signs": ["these are old React components with this.state", "I want to use hooks here but it's a class"],
     "prompt": "Search for React class components in the selected code and refactor them to functional components where possible. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
 
@@ -115,6 +128,7 @@
     "tags": ["react", "functional-components", "refactoring"]
   },
   "Leverage Optional Chaining": {
+    "signs": ["cannot read properties of undefined", "I check every level with && before reading a value"],
     "prompt": "Replace manual checks for nested object properties with optional chaining (e.g., user?.profile?.address) to avoid errors and simplify code. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -123,6 +137,7 @@
     "tags": ["optional-chaining", "javascript", "refactoring"]
   },
   "Implement Early Returns": {
+    "signs": ["the real work is buried at the bottom of the function", "the whole function is wrapped in one big if"],
     "prompt": "Identify sections of code that rely on deeply nested logic and refactor them to exit early when conditions aren’t met. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -131,6 +146,7 @@
     "tags": ["logic", "refactoring", "early-returns"]
   },
   "Adopt Strict Equality": {
+    "signs": ["the code uses == instead of ===", "0 and an empty string are treated as the same"],
     "prompt": "Locate any instances of loose equality (==) and replace them with strict equality (===) for better predictability. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -139,6 +155,7 @@
     "tags": ["javascript", "equality", "best-practices"]
   },
   "Extract Complex Functions": {
+    "signs": ["this function is too long to follow", "one function does several jobs"],
     "prompt": "Find any overly complex or lengthy functions and extract parts of them into smaller, reusable helper functions. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -147,6 +164,7 @@
     "tags": ["functions", "refactoring", "reusability"]
   },
   "Replace Repeated Strings with Constants": {
+    "signs": ["the same text is typed in many places", "a typo in a string broke it"],
     "prompt": "Identify repeated string literals within the code and refactor them into named constants for easier maintenance. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -155,6 +173,7 @@
     "tags": ["constants", "strings", "refactoring"]
   },
   "Swap Callback Hell with Async/Await": {
+    "signs": ["callbacks inside callbacks", "the code keeps drifting to the right"],
     "prompt": "Look for nested callbacks that make the code hard to follow. Convert them into async/await patterns for better readability. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -163,6 +182,7 @@
     "tags": ["async-await", "callbacks", "refactoring"]
   },
   "Use Short-Circuit Evaluations": {
+    "signs": ["an if that only runs one line", "I want to show this only when a value exists, in less code"],
     "prompt": "Identify instances of unnecessary if-checks and refactor them using logical AND (&&) or OR (||) operators for concise expressions. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -171,6 +191,7 @@
     "tags": ["logic", "short-circuit", "refactoring"]
   },
   "Merge Similar Functions": {
+    "signs": ["these functions are almost the same", "I have three versions of one function"],
     "prompt": "Look for multiple functions that perform nearly identical tasks. Merge them into a single, more flexible function. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -179,6 +200,7 @@
     "tags": ["functions", "refactoring", "optimization"]
   },
   "Convert Repeated useEffect Hooks": {
+    "signs": ["there are too many useEffects in this component", "several effects run for the same change"],
     "prompt": "Identify multiple useEffect hooks that handle similar logic. Consolidate them into a single effect or break them down into simpler specialized effects. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -187,6 +209,7 @@
     "tags": ["react", "useEffect", "optimization"]
   },
   "Refactor Switch Statements to Lookups": {
+    "signs": ["a long switch that only returns values", "I add a new case every time we add an option"],
     "prompt": "Check for switch statements that could be more concise by using an object or map-based lookup. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -195,6 +218,7 @@
     "tags": ["switch", "lookups", "optimization"]
   },
   "Combine Multiple API Calls": {
+    "signs": ["the page waits for one request, then the next", "too many requests go out on load"],
     "prompt": "Identify places where multiple API calls are made sequentially but can be handled together or batched. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -203,6 +227,7 @@
     "tags": ["api", "performance", "optimization"]
   },
   "Replace Repeated Hooks with Custom Hook": {
+    "signs": ["several components have the same useState and useEffect code", "I copy these hooks into every new component"],
     "prompt": "Where you see the same logic repeatedly in different components, extract that into a custom hook. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -211,6 +236,7 @@
     "tags": ["react", "hooks", "refactoring"]
   },
   "Optimize Form Handling": {
+    "signs": ["every input has its own change handler", "adding a form field takes too much code"],
     "prompt": "Locate any form handling logic that is repetitive or overly complex. Refactor it to use a streamlined approach, e.g. a single change handler. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -219,6 +245,7 @@
     "tags": ["forms", "react", "optimization"]
   },
   "Ensure Proper List Key Usage": {
+    "signs": ["React warns that each child needs a unique key", "the wrong row changes when I delete or reorder items"],
     "prompt": "Look for dynamic lists in React that might not use stable keys or reuse indexes as keys. Update them to use unique, predictable keys. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -227,6 +254,7 @@
     "tags": ["react", "keys", "best-practices"]
   },
   "Eliminate Redundant Imports": {
+    "signs": ["the top of the file is full of things we don't use", "the linter complains about unused imports"],
     "prompt": "In the selected code, spot and remove imports that are never used or duplicated. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -235,6 +263,7 @@
     "tags": ["imports", "cleanup", "optimization"]
   },
   "Move Inline Event Handlers to Named Functions": {
+    "signs": ["there is a lot of logic inside onClick", "the JSX is hard to read because of the arrow functions"],
     "prompt": "Check for event handlers defined inline in JSX. Refactor them into named functions for readability and easier debugging. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -243,6 +272,7 @@
     "tags": ["react", "event-handling", "refactoring"]
   },
   "Use React Profiler Insights": {
+    "signs": ["I recorded a profile and don't know what to fix", "the Profiler shows a slow component"],
     "prompt": "Identify performance bottlenecks discovered through the React Profiler. Make small, targeted refactors based on those insights. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -251,6 +281,7 @@
     "tags": ["react", "performance", "profiler"]
   },
   "Separate Concerns with Utility Functions": {
+    "signs": ["my component is full of formatting and math", "I can't reuse this logic without the component"],
     "prompt": "Look for logic that can be moved out of components into separate utility functions for better reusability. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -259,6 +290,7 @@
     "tags": ["utility-functions", "logic", "refactoring"]
   },
   "Promote Composition Over Inheritance": {
+    "signs": ["our components extend a base component", "I need a slightly different version of this component"],
     "prompt": "Identify places where components rely too heavily on inheritance or repeated code. Refactor them to use composition patterns in React. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -267,6 +299,7 @@
     "tags": ["react", "composition", "patterns"]
   },
   "Implement Error Boundaries": {
+    "signs": ["one broken widget takes down the whole page", "the screen goes white when something crashes"],
     "prompt": "Locate areas of your React application where you might need error handling (e.g., crashing child components). Wrap them with an error boundary. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -275,6 +308,7 @@
     "tags": ["react", "error-handling", "boundaries"]
   },
   "Use Built-in Array Methods": {
+    "signs": ["a for loop that only builds a new array", "I push into an empty array in a loop"],
     "prompt": "Check for manual loops or array transformations (like for-loops) that can be replaced with map, filter, or reduce for cleaner, more declarative code. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -283,6 +317,7 @@
     "tags": ["arrays", "javascript", "optimization"]
   },
   "Inline Simple Functions": {
+    "signs": ["there are too many tiny helper functions", "I keep jumping between files to read one thing"],
     "prompt": "Find short helper functions that are used only once and consider inlining them directly within the component logic if it makes sense. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -291,6 +326,7 @@
     "tags": ["functions", "refactoring", "optimization"]
   },
   "Consolidate Boolean Checks": {
+    "signs": ["several ifs in a row return the same thing", "this condition is long and repeats itself"],
     "prompt": "Seek out multiple consecutive Boolean checks or repeated if statements that can be combined into one clearer conditional. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -299,6 +335,7 @@
     "tags": ["boolean", "logic", "refactoring"]
   },
   "Replace Repetitive Object Assignments": {
+    "signs": ["I copy object fields one by one", "there is Object.assign everywhere"],
     "prompt": "Wherever you see repeated calls for object merging or updating, consider using the spread operator or a utility function to streamline. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -307,6 +344,7 @@
     "tags": ["objects", "refactoring", "optimization"]
   },
   "Implement Debouncing or Throttling": {
+    "signs": ["it sends a request on every keystroke", "scrolling or resizing is laggy"],
     "prompt": "Identify event handlers that trigger frequent updates (e.g. window resize, scrolling, input changes) and refactor them to use debouncing or throttling. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -315,6 +353,7 @@
     "tags": ["performance", "events", "debounce-throttle"]
   },
   "Refactor Overly Verbose Variables": {
+    "signs": ["the variable names are way too long", "lines wrap because of the names"],
     "prompt": "Find variables whose names or structures are unnecessarily long and make them more concise without losing clarity. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -323,6 +362,7 @@
     "tags": ["variables", "readability", "refactoring"]
   },
   "Simplify Complex Return Statements": {
+    "signs": ["the JSX in the return is huge", "I can't tell what this function returns"],
     "prompt": "Look for complex JSX returns or large function returns. Break them into smaller chunks or well-named variables before returning. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -331,6 +371,7 @@
     "tags": ["returns", "jsx", "refactoring"]
   },
   "Group Related State": {
+    "signs": ["there are ten useStates at the top", "these values always change together"],
     "prompt": "Identify separate states in a functional component that can be combined into a single useReducer or object state for easier handling. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -339,6 +380,7 @@
     "tags": ["state-management", "react", "optimization"]
   },
   "Use Context for Global State": {
+    "signs": ["many components need the logged-in user or theme", "the same data is loaded or stored in several components"],
     "prompt": "Identify global state that needs to be shared across multiple components and refactor it into a context provider. ",
     "footNote": "Create a wrap-up and list all the changes made / suggested.",
     "codeSelection": true,
@@ -347,6 +389,7 @@
     "tags": ["react", "context", "state-management"]
   },
   "Cleaning code (generic)": {
+    "signs": ["make this code more efficient", "list what could be optimized before changing anything"],
     "prompt": "Review the provided code and identify all possible optimizations to enhance its efficiency. Each optimization should include a description of the specific code section being improved and the corresponding optimized pseudocode. Ensure that each optimization maintains the original functionality of the code.",
     "footNote": "",
     "codeSelection": true,
@@ -355,6 +398,7 @@
     "tags": ["code-cleaning", "optimization", "efficiency"]
   },
   "Cleaning CSS": {
+    "signs": ["my stylesheet has the same rules over and over", "the CSS file keeps growing"],
     "prompt": "Review the provided CSS code and list all possible optimizations to reduce duplicate CSS properties or rules, thereby improving code efficiency and maintainability. The optimizations should include: 1. Combining CSS rules that have identical property-value pairs but different selectors into a single rule with combined selectors. 2. Removing redundant properties within a single rule, keeping only the last definition of each property. 3. Using CSS variables for property values that are repeated across multiple rules to make the code more modular and easier to maintain. For each optimization, provide: - A description of the optimization. - The current code snippet that is being optimized. - The proposed optimized CSS code. Ensure that each optimization does not alter the original styling of the code.",
     "footNote": "",
     "codeSelection": true,
@@ -363,6 +407,7 @@
     "tags": ["css-cleaning", "optimization", "efficiency"]
   },
   "SCSS Module": {
+    "signs": ["my SCSS module repeats itself", "clean up this .module.scss file"],
     "prompt": "Review the provided SCSS / CSS Modules code and list all possible optimizations to reduce duplicate CSS properties or rules, thereby improving code efficiency and maintainability. The optimizations should include: 1. Combining CSS rules that have identical property-value pairs but different selectors into a single rule with combined selectors. 2. Removing redundant properties within a single rule, keeping only the last definition of each property. For each optimization, provide: - A description of the optimization. - The current code snippet that is being optimized. - The proposed optimized CSS code. Ensure that each optimization does not alter the original styling of the code.",
     "footNote": "",
     "codeSelection": true,

@@ -1,6 +1,7 @@
 export type PromptCategory = "Coding" | "Design" | "Testing" | "Other";
 
 export type Prompt = {
+  signs: string[];
   prompt: string;
   footNote: string;
   codeSelection: boolean;
