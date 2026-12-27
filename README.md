@@ -1,54 +1,94 @@
 # Code Prompts Collection
 
-A modern web application built with React, TypeScript, and Vite that displays a searchable collection of prompts from JSON files.
+Prompts for reviewing and refactoring code, mostly React, JavaScript, TypeScript and CSS. Each prompt is saved with everyday phrases for the problem it addresses, so you can find it without knowing the technical term.
 
-# React + TypeScript + Vite
+There are two ways to use it:
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- **Web app:** search the prompts and click a card to copy one.
+- **MCP server:** your coding agent looks up a prompt from your own description of the problem.
 
-Currently, two official plugins are available:
+The reasons behind it are on the "Why this exists" page: [`why/index.html`](why/index.html), served at `/why/`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Run the web app
 
-## Expanding the ESLint configuration
+You need Node.js 22 or later and [pnpm](https://pnpm.io).
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ["./tsconfig.node.json", "./tsconfig.app.json"],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-});
+```sh
+git clone https://github.com/JohnPevien/prompts-collection.git
+cd prompts-collection
+pnpm install
+pnpm dev
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+## Use it from a coding agent
 
-```js
-// eslint.config.js
-import react from "eslint-plugin-react";
+The MCP server runs on your computer from a clone of this repository. It needs no account or API key. Run `git clone`, `cd` and `pnpm install` as shown above, then add the server from the repository folder.
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: "18.3" } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs["jsx-runtime"].rules,
-  },
-});
+**Claude Code**
+
+```sh
+claude mcp add prompts-collection --scope user -- node "$(pwd)/mcp/server.mjs"
+```
+
+**Codex**
+
+```sh
+codex mcp add prompts-collection -- node "$(pwd)/mcp/server.mjs"
+```
+
+These commands work in Bash, Zsh and PowerShell.
+
+**Other MCP clients**
+
+Many clients take a JSON config like this one. Use the full path to your clone:
+
+```json
+{
+  "mcpServers": {
+    "prompts-collection": {
+      "command": "node",
+      "args": ["/full/path/to/prompts-collection/mcp/server.mjs"]
+    }
+  }
+}
+```
+
+Then start a new session and describe the problem:
+
+> Use prompts-collection. The page feels slow when I type in the search box.
+
+The server asks the agent to match your words to a prompt, ask one question if more than one could fit, and tell you which prompt it used. The agent makes the choice, so check that the prompt suits your problem.
+
+### Tools
+
+| Tool | Input | Returns |
+|---|---|---|
+| `list_prompts` | None | Every prompt title with its phrases |
+| `get_prompt` | `title` | The full text of one prompt |
+
+Both tools only read `code-prompts.json`. The server doesn't read or change your code.
+
+## Add a prompt
+
+Add an entry to `code-prompts.json`. The web app and the MCP server both read this file.
+
+```json
+"Optimize Rendering": {
+  "signs": ["the page feels slow when I type", "things flash or update when they shouldn't"],
+  "prompt": "Examine the code for unnecessary re-renders and recommend memoization strategies using React.memo or useMemo.",
+  "footNote": "Create a wrap-up and list all the changes made / suggested.",
+  "codeSelection": true,
+  "codebase": false,
+  "category": "Coding",
+  "tags": ["performance", "react", "memoization"]
+}
+```
+
+`signs` holds the everyday phrases. Give each prompt at least two, and don't reuse a phrase from another prompt. `pnpm test` checks both rules.
+
+## Checks
+
+```sh
+pnpm test   # MCP server and prompt data
+pnpm build  # type check and production build
 ```
