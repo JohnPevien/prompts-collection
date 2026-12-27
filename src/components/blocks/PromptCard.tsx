@@ -5,7 +5,7 @@ import {
   CardTitle,
   CardDescription,
   CardFooter,
-} from "@src/components/ui/Card";
+} from "@src/components/ui/card";
 import { Prompt } from "@src/types";
 
 type PromptCardProps = {
