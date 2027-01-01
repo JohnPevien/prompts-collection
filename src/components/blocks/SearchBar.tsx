@@ -1,5 +1,5 @@
 import { Search } from "lucide-react";
-import { Input } from "@src/components/ui/Input";
+import { Input } from "@src/components/ui/input";
 
 type Props = {
   value: string;

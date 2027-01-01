@@ -15,7 +15,8 @@ function App() {
   const filteredPrompts = promptEntries.filter(
     ([title, prompt]) =>
       title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      prompt.prompt.toLowerCase().includes(searchQuery.toLowerCase())
+      prompt.prompt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      prompt.signs.some((sign) => sign.toLowerCase().includes(searchQuery.toLowerCase()))
   );
 
   const handleCopy = async (title: string, promptText: string) => {
@@ -32,6 +33,9 @@ function App() {
     <div className="min-h-screen bg-gray-50 w-screen">
       <div className="container mx-auto p-8">
         <Header title="Code Prompts Collection" description="A collection of useful prompts for code-related tasks" />
+        <p className="-mt-4 mb-8 text-center">
+          <a href="/why/" className="text-gray-900 underline">Why this exists, and how to use it with a coding agent</a>
+        </p>
         <PromptCategories  className="mx-auto"/>
         <SearchBar value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search prompts..." />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
