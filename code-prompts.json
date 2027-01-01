@@ -1,4 +1,18 @@
 {
+  "Check AI Advice for Guesses": {
+    "signs": ["is the AI guessing about this fix", "what evidence would change your coding advice"],
+    "prompt": "Review your last coding recommendation. Which claim would change the decision if it were wrong? Separate what the available code, logs or test results show from what you inferred or guessed. Cite only evidence you actually inspected. Give me the smallest safe check for the key uncertainty and explain which result would change your advice. End with what you would do now, or what information you still need.",
+    "footNote": "",
+    "codeSelection": false,
+    "codebase": false,
+    "category": "Coding",
+    "tags": ["verification", "assumptions", "ai-advice"],
+    "inspiration": {
+      "url": "https://www.instagram.com/p/DhntOAGiZCD/?img_index=2",
+      "credit": "@theaiautomationsociety, citing Lauren Tan (@poteto)",
+      "note": "The post challenges AI to stand behind its advice. This adaptation asks for code evidence and a test that could change the decision."
+    }
+  },
   "Smell Code": {
     "signs": ["something is off in this file but I can't say what", "look this over for bugs"],
     "prompt": "Find code smells, potential bugs, and unhandled errors in my selected code. Create a list with the top five errors you can find, and include a short informative description and suggestion for each. ",

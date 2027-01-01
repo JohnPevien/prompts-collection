@@ -36,6 +36,21 @@ export default function PromptCard({
           )}
         </div>
         <CardDescription className="text-sm">{prompt.prompt}</CardDescription>
+        {prompt.inspiration && (
+          <p className="text-xs text-muted-foreground">
+            Inspired by{" "}
+            <a
+              className="underline"
+              href={prompt.inspiration.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(event) => event.stopPropagation()}
+            >
+              {prompt.inspiration.credit}
+            </a>
+            . {prompt.inspiration.note}
+          </p>
+        )}
       </CardHeader>
       <CardFooter className="gap-3 flex flex-wrap">
         {

@@ -8,4 +8,9 @@ export type Prompt = {
   codebase: boolean;
   category: PromptCategory;
   tags: string[];
+  inspiration?: {
+    url: string;
+    credit: string;
+    note: string;
+  };
 };
